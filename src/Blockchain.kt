@@ -10,11 +10,11 @@ class Blockchain {
 
     init {
         // Create the genesis block (first block in chain)
-        createGenesisBlock("Start")
+        createGenesisBlock()
     }
 
     //Creates the first block in the blockchain with no previous hash.
-    private fun createGenesisBlock(strType : String): Block {
+    private fun createGenesisBlock(): Block {
         val genesisBlock = Block(
             emptyList(),
             "0",
@@ -22,7 +22,7 @@ class Blockchain {
         )
         genesisBlock.mineBlock(difficulty)
         chain.add(genesisBlock)
-        println("Genesis block created! $strType")
+        println("Genesis block created!")
         return genesisBlock
     }
 
